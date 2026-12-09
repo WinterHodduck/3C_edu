@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+  <!-- namespace: 연결할 Mapper 인터페이스의 전체 이름 -->
+  <mapper namespace="com.english.project.mapper.WordMapper">
+  <!-- id는 메서드 이름과 같아야 함, resultType은 한 행을 담을 객체 -->
+    <select id="findWordsByDay" resultType="com.english.project.dto.WordDto">
+        SELECT id, day, english, meaning, part_of_speech,example_sentence
+        FROM word
+        WHERE day = #{day}
+        ORDER by id
+    </select>
+  </mapper>

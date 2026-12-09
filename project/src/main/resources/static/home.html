@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>내 학습 - 3Cedu 수능 영어 플랫폼</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>
+        <a href="/home.html"><span>3C</span>edu</a>
+      </h1>
+      <nav>
+        <ul>
+          <li>
+            <a href="/lectures.html">강의 ▾</a>
+            <ul>
+              <li><a href="/lectures.html?course=1">Syntax Intermediate</a></li>
+              <li><a href="/lectures.html?course=2">Syntax Starter</a></li>
+              <li><a href="/lectures.html?course=3">Reading Logic</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/words">단어 ▾</a>
+            <ul>
+              <li><a href="/words?day=1">DAY 01 필수 어휘</a></li>
+              <li><a href="/words?day=2">DAY 02 필수 어휘</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/homework.html">숙제 ▾</a>
+            <ul>
+              <li>
+                <a href="/homework.html?status=pending">미제출 복습 숙제</a>
+              </li>
+              <li>
+                <a href="/homework.html?status=submitted">제출 및 채점 기록</a>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a href="/board.html?type=FREE">자유게시판 ▾</a>
+            <ul>
+              <li><a href="/board.html?type=FREE">전체 자유글</a></li>
+              <li>
+                <a href="/board.html?type=FREE&amp;sort=popular">인기글 BEST</a>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a href="/board.html?type=INQUIRY">문의게시판 ▾</a>
+            <ul>
+              <li><a href="/board.html?type=INQUIRY">질문 및 답변 확인</a></li>
+              <li>
+                <a href="/board.html?type=INQUIRY&amp;write=true"
+                  >새 문의 작성</a
+                >
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <!-- 로그인한 회원 정보 -->
+      <p>
+        <span id="member-name">[이름]</span>님
+        <a href="/mypage.html">내 정보</a>
+      </p>
+      <!-- 로그아웃은 서버의 상태를 바꾸므로 post 방식 -->
+      <form action="/logout" method="post">
+        <button type="submit">로그아웃</button>
+      </form>
+    </header>
+
+    <section id="banner">
+      <h2>
+        Concentration · Control · Consistency — 오늘의 집중이 수능 성적을
+        만듭니다
+      </h2>
+      <p>수능 D-<span id="d-day">[000]</span></p>
+    </section>
+
+    <main>
+      <!-- lecture_progress 테이블: completed_at이 있으면 완료 -->
+      <section id="progress">
+        <h2>나의 학습 현황</h2>
+        <p>Syntax Intermediate 진도율</p>
+        <progress id="progress-bar" value="0" max="100"></progress>
+        <!-- 진행 막대 -->
+        <p>다음 강의: <span id="next-lecture">[강의 제목]</span></p>
+        <a href="/lectures.html">이어서 수강하기</a>
+      </section>
+
+      <!-- homework_question, homework_submission 테이블 -->
+      <section id="homework">
+        <h2>복습 숙제</h2>
+        <p id="homework-status">[강의 제목] 미제출</p>
+        <p>최근 점수: <span id="recent-score">[00]</span>점</p>
+        <a href="/homework.html">숙제 풀기</a>
+      </section>
+
+      <section id="today-word">
+        <h2>오늘의 단어</h2>
+        <p>DAY <span id="word-day">[00]</span></p>
+        <ul id="word-list">
+          <li>[english] / [뜻]</li>
+        </ul>
+        <a href="/words">단어 학습</a>
+      </section>
+    </main>
+
+    <aside>
+      <section id="quote">
+        <h2>오늘의 영어 명언</h2>
+        <blockquote id="quote-text">[영어 문장]</blockquote>
+        <!-- blockquote: 인용문 -->
+        <p id="quote-meaning">[해석]</p>
+      </section>
+
+      <section id="best">
+        <h2>자유게시판 BEST</h2>
+        <ol id="best-list">
+          <li>[제목]</li>
+        </ol>
+      </section>
+
+      <section id="notice">
+        <h2>공지사항</h2>
+        <p>다음 모의고사: <span id="next-exam">[날짜]</span> (토)</p>
+        <ul id="notice-list">
+          <li>[공지 제목]</li>
+        </ul>
+      </section>
+    </aside>
+
+    <footer>
+      <p>[학원명 / 연락처 / 주소]</p>
+    </footer>
+  </body>
+</html>

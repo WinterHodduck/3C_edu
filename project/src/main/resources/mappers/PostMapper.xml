@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+  <!-- namespace: 연결할 Mapper 인터페이스의 전체 이름 -->
+  <mapper namespace="com.english.project.mapper.PostMapper">
+   <!-- id는 메서드 이름과 같아야 함, resultType은 한 행을 담을 객체 -->
+    <select id="findRecentNotices" resultType="com.english.project.dto.PostDto">
+        SELECT id,member_id,type,title,content,view_count,created_at,updated_at
+        FROM post
+        WHERE type='NOTICE'
+        ORDER by created_at DESC
+        LIMIT 5
+    </select>
+     <select id="findBestPosts" resultType="com.english.project.dto.PostDto">
+        SELECT id,title,view_count,created_at
+        FROM post
+        WHERE type = 'FREE'
+        ORDER by view_count DESC, created_at DESC 
+        LIMIT 5 
+    </select>
+  </mapper>

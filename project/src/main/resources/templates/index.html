@@ -1,0 +1,161 @@
+<!doctype html>
+<!-- HTML5 문서라는 선언 -->
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- 한글 깨짐 방지 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 휴대폰 화면 너비에 맞춤 -->
+    <title>3Cedu - 수능 영어 플랫폼</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <!-- 공통 CSS 파일 연결 -->
+  </head>
+  <body>
+    <!-- header: 페이지 상단 (로고 + 메뉴) -->
+    <header>
+      <h1>
+        <a href="/"><span>3C</span>edu</a>
+      </h1>
+      <nav>
+        <!-- nav: 이동용 링크 묶음 -->
+        <ul>
+          <li>
+            <a href="/lectures.html">강의 ▾</a>
+            <ul>
+              <li><a href="/lectures.html?course=1">Syntax Intermediate</a></li>
+              <li><a href="/lectures.html?course=2">Syntax Starter</a></li>
+              <li><a href="/lectures.html?course=3">Reading Logic</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/words">단어 ▾</a>
+            <ul>
+              <li><a href="/words?day=1">DAY 01 필수 어휘</a></li>
+              <li><a href="/words?day=2">DAY 02 필수 어휘</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/homework.html">숙제 ▾</a>
+            <ul>
+              <li><a href="/homework.html">복습 숙제 미리보기</a></li>
+              <li><a href="/homework.html?guide=true">학습 루틴 안내</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/board.html">게시판 ▾</a>
+            <ul>
+              <li><a href="/board.html?type=NOTICE">공지사항</a></li>
+              <li><a href="/board.html?type=FREE">자유게시판</a></li>
+              <li><a href="/board.html?type=INQUIRY">문의게시판</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <section id="banner">
+      <h2>수능 영어, 구문부터 [소개 문구]</h2>
+    </section>
+
+    <!-- main: 이 페이지의 핵심 내용 -->
+    <main>
+      <!-- course, lecture 테이블 데이터가 들어갈 자리 -->
+      <section id="course">
+        <h2>Syntax Intermediate</h2>
+        <p>수능 영어 구문 중급 강의</p>
+        <h3>커리큘럼</h3>
+        <ol id="lecture-list">
+          <!-- ol: 순서 있는 목록 (lecture_order) -->
+          <li th:each="lecture : ${lectures}">
+            <span th:text="${lecture.id}">강의 번호</span>
+            <span th:text="${lecture.courseId}">강좌 번호</span>
+            <span th:text="${lecture.title}">제목</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- word 테이블 -->
+      <section id="today-word">
+        <h2>오늘의 단어</h2>
+        <!--th:text : 태그 안 글자를 서버 값으로 교체-->
+        <p>DAY <span id="word-day" th:text="${wordDay}">00</span></p>
+        <!-- span: 글자 일부만 바꾸기 위한 자리 -->
+        <ul id="word-list">
+          <!-- th:each : 단어 개수만큼 li를 반복-->
+          <li th:each="word : ${words}">
+            <span th:text="${word.english}">english</span> /
+            <span th:text="${word.partOfSpeech}">품사</span> /
+            <span th:text="${word.meaning}">뜻</span> /
+            <span th:text="${word.exampleSentence}">예문</span>
+          </li>
+        </ul>
+        <p th:if="${#lists.isEmpty(words)}">등록된 단어가 없습니다</p>
+      </section>
+
+      <!-- post 테이블의 type = 'NOTICE' -->
+      <section id="notice">
+        <h2>공지사항</h2>
+        <p>
+          다음 모의고사:
+          <span id="next-exam" th:text="${nextExam}">[날짜]</span> (토)
+        </p>
+        <ul id="notice-list">
+          <li th:each="notice : ${notices}">
+            <span th:text="${notice.title}">제목</span>
+            <span th:text="${#temporals.format(notice.createdAt,'yy-MM-dd')}"
+              >작성일</span
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- aside: 옆에 두는 보조 영역 -->
+    <aside>
+      <section id="login">
+        <h2>로그인</h2>
+        <!-- action: 보낼 주소, post: 비밀번호가 주소창에 남지 않음 -->
+        <form action="/login" method="post">
+          <!-- label의 for와 input의 id가 같으면 서로 연결됨 -->
+          <label for="loginId">아이디</label>
+          <!-- name: 서버가 값을 받을 때 쓰는 이름 (DB의 login_id) -->
+          <input
+            type="text"
+            id="loginId"
+            name="loginId"
+            maxlength="30"
+            required
+          />
+          <label for="password">비밀번호</label>
+          <input type="password" id="password" name="password" required />
+          <button type="submit">로그인</button>
+        </form>
+        <!-- 다른 화면으로 '이동'만 하므로 button 대신 a 사용 -->
+        <p>
+          <a href="/signup.html">회원가입</a>
+          <a href="/find-id.html">아이디 찾기</a>
+          <a href="/find-password.html">비밀번호 찾기</a>
+        </p>
+      </section>
+
+      <!-- post 테이블: type = 'FREE', 조회수 상위 5개 -->
+      <section id="best">
+        <h2>자유게시판 BEST</h2>
+        <ol id="best-list">
+          <li th:each="bestPost : ${bestPosts}">
+            <span th:text="|[${bestPost.id}]|">글 번호</span>
+            <span th:text="${bestPost.title}">제목</span>
+            <span th:text="|조회(${bestPost.viewCount})|">조회수</span>
+            <span th:text="${#temporals.format(bestPost.createdAt, 'yy-MM-dd')}"
+              >작성일</span
+            >
+          </li>
+        </ol>
+      </section>
+    </aside>
+
+    <footer>
+      <p>[학원명 / 연락처 / 주소]</p>
+    </footer>
+  </body>
+</html>
