@@ -22,4 +22,16 @@ public class PostRepository {
     public List<PostDto> findBestPosts() {
         return postMapper.findBestPosts();
     }
+
+    public List<PostDto> findPostsByType(String type) {
+        return postMapper.findPostsByType(type);
+    }
+
+    public PostDto findPostById(Long id) {
+        return postMapper.findPostById(id);
+    }
+
+    public int increaseViewCount(Long id) {
+        return postMapper.increaseViewCount(id);
+    }
 }

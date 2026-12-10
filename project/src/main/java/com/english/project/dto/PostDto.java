@@ -8,6 +8,7 @@ import lombok.Data;
 public class PostDto {
     private Long id;
     private Long memberId;
+    private String writerName;
     private String type;
     private String title;
     private String content;

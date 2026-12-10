@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- HTML5 문서라는 선언 -->
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- 한글 깨짐 방지 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 휴대폰 화면 너비에 맞춤 -->
+    <title>3Cedu - 게시판</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <!-- 공통 CSS 파일 연결 -->
+  </head>
+  <body>
+    <!-- header: 페이지 상단 (로고 + 메뉴) -->
+    <header>
+      <h1>
+        <a href="/"><span>3C</span>edu</a>
+      </h1>
+      <nav>
+        <!-- nav: 이동용 링크 묶음 -->
+        <ul>
+          <li>
+            <a href="/lectures.html">강의 ▾</a>
+            <ul>
+              <li><a href="/lectures.html?course=1">Syntax Intermediate</a></li>
+              <li><a href="/lectures.html?course=2">Syntax Starter</a></li>
+              <li><a href="/lectures.html?course=3">Reading Logic</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/words">단어 ▾</a>
+            <ul>
+              <li><a href="/words?day=1">DAY 01 필수 어휘</a></li>
+              <li><a href="/words?day=2">DAY 02 필수 어휘</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/homework.html">숙제 ▾</a>
+            <ul>
+              <li><a href="/homework.html">복습 숙제 미리보기</a></li>
+              <li><a href="/homework.html?guide=true">학습 루틴 안내</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/board?type=NOTICE">게시판 ▾</a>
+            <ul>
+              <li><a href="/board?type=NOTICE">공지사항</a></li>
+              <li><a href="/board?type=FREE">자유게시판</a></li>
+              <li><a href="/board?type=INQUIRY">문의게시판</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main id="board-page">
+      <section id="post-detail">
+        <h2 th:text="${post.title}">제목</h2>
+
+        <!-- 작성자 · 작성일 · 조회수 (class="post-meta"로 CSS가 한 줄로 배치) -->
+        <p class="post-meta">
+          <span th:text="${post.writerName}">작성자</span>
+          <span th:text="${#temporals.format(post.createdAt, 'yy-MM-dd')}"
+            >작성일</span
+          >
+          <span>조회 <span th:text="${post.viewCount}">0</span></span>
+        </p>
+
+        <!-- 본문 -->
+        <p class="post-content" th:text="${post.content}">본문</p>
+
+        <!-- 이 글이 속한 게시판의 목록으로 돌아가기 -->
+        <a class="btn-back" th:href="@{/board(type=${post.type})}">목록으로</a>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,4 +1,4 @@
-package com.englsih.project;
+package com.english.project;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

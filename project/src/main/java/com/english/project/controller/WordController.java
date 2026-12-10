@@ -16,7 +16,7 @@ public class WordController {
     private final WordService wordService;
 
     @GetMapping("/words")
-    public String words(@RequestParam(defaultValue = "1") int day, Model model) {
+    public String words(@RequestParam(defaultValue = "1", name = "day") int day, Model model) {
         model.addAttribute("wordDay", day);
         model.addAttribute("words", wordService.getWords(day));
         return "words";

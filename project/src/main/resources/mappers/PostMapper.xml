@@ -12,11 +12,29 @@
         ORDER by created_at DESC
         LIMIT 5
     </select>
-     <select id="findBestPosts" resultType="com.english.project.dto.PostDto">
+    <select id="findBestPosts" resultType="com.english.project.dto.PostDto">
         SELECT id,title,view_count,created_at
         FROM post
         WHERE type = 'FREE'
         ORDER by view_count DESC, created_at DESC 
         LIMIT 5 
     </select>
+    <select id="findPostsByType" resultType="com.english.project.dto.PostDto">
+        SELECT p.id,p.title,m.name AS writer_name,p.view_count,p.created_at 
+        FROM post p
+        JOIN member m ON p.member_id = m.id
+        WHERE p.type = #{type}
+        ORDER by p.created_at DESC 
+    </select>
+    <select id="findPostById" resultType="com.english.project.dto.PostDto">
+        SELECT p.id,p.type,p.title,m.name AS writer_name,content,p.view_count,p.created_at,updated_at 
+        FROM post p
+        JOIN member m ON p.member_id = m.id
+        WHERE p.id = #{id} 
+    </select>
+    <update id="increaseViewCount">
+        UPDATE post
+        SET view_count = view_count+1, updated_at = updated_at 
+        WHERE id = #{id} 
+    </update>
   </mapper>

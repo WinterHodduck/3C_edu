@@ -12,4 +12,10 @@ public interface PostMapper {
     public List<PostDto> findRecentNotices();
 
     public List<PostDto> findBestPosts();
+
+    public List<PostDto> findPostsByType(String type);
+
+    public PostDto findPostById(Long id);
+
+    public int increaseViewCount(Long id);
 }
