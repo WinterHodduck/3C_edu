@@ -788,3 +788,26 @@ footer p {
     transition-duration: 0.01ms !important;
   }
 }
+
+#signup-page {
+  grid-column: 1 / -1;
+} /* 두 칸 격자 전체 너비 사용 */
+#signup {
+  max-width: 460px;
+  width: 100%;
+  margin: 0 auto;
+} /* 가운데 정렬 */
+#signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#signup-form label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.form-error {
+  color: #ff8a80;
+  font-size: 0.9rem;
+}

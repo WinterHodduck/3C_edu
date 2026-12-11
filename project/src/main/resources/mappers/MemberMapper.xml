@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.english.project.mapper.MemberMapper">
+
+    <!-- COUNT(*): 조건에 맞는 행의 개수. 결과가 숫자 하나라서 resultType="int" -->
+    <select id="countByLoginId" resultType="int">
+        SELECT COUNT(*) FROM member WHERE login_id = #{loginId}
+    </select>
+
+    <select id="countByEmail" resultType="int">
+        SELECT COUNT(*) FROM member WHERE email = #{email}
+    </select>
+
+    <!-- INSERT는 <insert> 태그. 반환값은 저장된 행 수라서 resultType이 없음 -->
+    <insert id="insertMember" parameterType="com.english.project.dto.MemberDto">
+        INSERT INTO member (login_id, password, name, email)
+        VALUES (#{loginId}, #{password}, #{name}, #{email})
+    </insert>
+
+</mapper>
