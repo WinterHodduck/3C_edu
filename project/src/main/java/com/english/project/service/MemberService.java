@@ -28,16 +28,34 @@ public class MemberService {
         String loginId = trimOrEmpty(form.getLoginId());
         String name = trimOrEmpty(form.getName());
         String email = trimOrEmpty(form.getEmail());
+        String password = form.getPassword() == null ? "" : form.getPassword();
 
         // 입력값 검사 (브라우저 검사는 우회할 수 있어서 서버에서 다시 검사)
         if (loginId.isBlank() || name.isBlank() || email.isBlank()) {
             throw new IllegalArgumentException("모든 항목을 입력해 주세요");
         }
-        if (form.getPassword().length() < 8) {
+        if (password.length() < 8) {
             throw new IllegalArgumentException("비밀번호는 8자 이상이어야 합니다");
         }
-        if (!form.getPassword().equals(form.getPasswordConfirm())) {
+        if (!password.equals(form.getPasswordConfirm())) {
             throw new IllegalArgumentException("비밀번호가 일치하지 않습니다");
+        }
+
+        // 아이디, 이름 30자 / 이메일 100자 / 비밀번호 50자 상한 검사
+        if(loginId.length() > 30){
+            throw new IllegalArgumentException("아이디는 30자를 초과할 수 없습니다");
+        }
+
+        if (name.length() > 30) {
+          throw new IllegalArgumentException("이름은 30자를 초과할 수 없습니다");
+        }
+
+        if (email.length() > 100) {
+          throw new IllegalArgumentException("이메일은 100자를 초과할 수 없습니다");
+        }
+
+        if (password.length() > 50) {
+          throw new IllegalArgumentException("비밀번호는 50자를 초과할 수 없습니다");
         }
 
         // 중복 검사
@@ -52,7 +70,7 @@ public class MemberService {
         // 저장할 회원 객체 만들기. 비밀번호는 암호화된 값이 들어감
         MemberDto member = new MemberDto();
         member.setLoginId(loginId);
-        member.setPassword(passwordEncoder.encode(form.getPassword()));
+        member.setPassword(passwordEncoder.encode(password));
         member.setName(name);
         member.setEmail(email);
 

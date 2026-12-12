@@ -6,7 +6,7 @@ import com.english.project.dto.MemberDto;
 
 @Mapper
 public interface MemberMapper {
-    int countByLoginId(String longId); // 아이디 중복 확인
+    int countByLoginId(String loginId); // 아이디 중복 확인
 
     int countByEmail(String email); // 이메일 중복 확인
 
