@@ -74,29 +74,43 @@
     <!-- aside: 옆에 두는 보조 영역 -->
     <aside>
       <section id="login">
-        <h2>로그인</h2>
-        <!-- action: 보낼 주소, post: 비밀번호가 주소창에 남지 않음 -->
-        <form action="/login" method="post">
-          <!-- label의 for와 input의 id가 같으면 서로 연결됨 -->
-          <label for="loginId">아이디</label>
-          <!-- name: 서버가 값을 받을 때 쓰는 이름 (DB의 login_id) -->
-          <input
-            type="text"
-            id="loginId"
-            name="loginId"
-            maxlength="30"
-            required
-          />
-          <label for="password">비밀번호</label>
-          <input type="password" id="password" name="password" required />
-          <button type="submit">로그인</button>
-        </form>
-        <!-- 다른 화면으로 '이동'만 하므로 button 대신 a 사용 -->
-        <p>
-          <a href="/signup">회원가입</a>
-          <a href="/find-id.html">아이디 찾기</a>
-          <a href="/find-password.html">비밀번호 찾기</a>
-        </p>
+        <!-- 로그인 하지 않은 상태 -->
+        <div th:if="${session.loginMember == null}">
+          <h2>로그인</h2>
+          <p class="form-error" th:if="${loginError}" th:text="${loginError}">
+            오류
+          </p>
+          <!-- action: 보낼 주소, post: 비밀번호가 주소창에 남지 않음 -->
+          <form action="/login" method="post">
+            <!-- label의 for와 input의 id가 같으면 서로 연결됨 -->
+            <label for="loginId">아이디</label>
+            <!-- name: 서버가 값을 받을 때 쓰는 이름 (DB의 login_id) -->
+            <input
+              type="text"
+              id="loginId"
+              name="loginId"
+              maxlength="30"
+              required
+            />
+            <label for="password">비밀번호</label>
+            <input type="password" id="password" name="password" required />
+            <button type="submit">로그인</button>
+          </form>
+          <!-- 다른 화면으로 '이동'만 하므로 button 대신 a 사용 -->
+          <p>
+            <a href="/signup">회원가입</a>
+            <a href="/find-id.html">아이디 찾기</a>
+            <a href="/find-password.html">비밀번호 찾기</a>
+          </p>
+        </div>
+
+        <!-- 로그인한 상태 -->
+        <div th:unless="${session.loginMember==null}">
+          <h2><span th:text="${session.loginMember.name}">이름</span>님</h2>
+          <form action="/logout" method="post">
+            <button type="submit">로그아웃</button>
+          </form>
+        </div>
       </section>
 
       <!-- post 테이블: type = 'FREE', 조회수 상위 5개 -->

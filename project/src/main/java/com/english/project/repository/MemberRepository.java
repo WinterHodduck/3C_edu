@@ -24,4 +24,8 @@ public class MemberRepository {
     public int insertMember(MemberDto member) {
         return memberMapper.insertMember(member);
     }
+
+    public MemberDto findByLoginId(String loginId) {
+        return memberMapper.findByLoginId(loginId);    // 아이디로 회원 조회(로그인 비밀번호 비교용)
+    }
 }

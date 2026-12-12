@@ -19,4 +19,10 @@
         VALUES (#{loginId}, #{password}, #{name}, #{email})
     </insert>
 
+    <select id="findByLoginId" resultType="com.english.project.dto.MemberDto">
+    SELECT id, login_id, password, name, email, role, created_at
+    from member
+    where login_id=#{loginId}
+    </select>
+
 </mapper>

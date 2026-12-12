@@ -11,4 +11,6 @@ public interface MemberMapper {
     int countByEmail(String email); // 이메일 중복 확인
 
     int insertMember(MemberDto member); // 회원 저장, 저장된 행 수 반환
+
+    MemberDto findByLoginId(String loginId); // 로그인용: 조회
 }
