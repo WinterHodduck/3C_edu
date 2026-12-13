@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>글쓰기 - 3Cedu</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header th:replace="~{fragments/header :: site-header}"></header>
+
+    <main id="board-page">
+      <section id="post-write">
+        <h2><span th:text="${boardName}">게시판</span> 글쓰기</h2>
+
+        <p class="form-error" th:if="${error}" th:text="${error}">오류</p>
+
+        <form id="post-form" action="/board/write" method="post">
+          <!-- 사용자에게 보이지 않지만 폼 값으로 함께 전송됨 -->
+          <input type="hidden" name="type" th:value="${type}" />
+
+          <label for="title">제목</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            maxlength="100"
+            required
+            th:value="${postWriteRequest?.title}"
+          />
+
+          <label for="content">내용</label>
+          <textarea
+            id="content"
+            name="content"
+            rows="12"
+            maxlength="5000"
+            required
+            th:text="${postWriteRequest?.content}"
+          ></textarea>
+
+          <button type="submit">등록</button>
+          <a th:href="@{/board(type=${type})}">취소</a>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

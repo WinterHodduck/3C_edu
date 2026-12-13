@@ -17,6 +17,15 @@
     <main id="board-page">
       <section id="post-banner">
         <h2 th:text="${boardName}">게시판</h2>
+        <!-- 플래시로 전달된 안내 문구 (권한 없음 등) -->
+        <p class="form-error" th:if="${message}" th:text="${message}">안내</p>
+
+        <!-- 로그인했고, 공지가 아니거나 관리자인 경우에만 표시 -->
+        <p
+          th:if="${session.loginMember != null and (type != 'NOTICE' or session.loginMember.role == 'ADMIN')}"
+        >
+          <a th:href="@{/board/write(type=${type})}">글쓰기</a>
+        </p>
 
         <!-- 게시판 종류 탭: 컨트롤러가 넘긴 type과 같으면 active 클래스가 붙음 -->
         <div class="board-tabs">

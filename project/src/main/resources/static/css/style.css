@@ -811,3 +811,21 @@ footer p {
   color: #ff8a80;
   font-size: 0.9rem;
 }
+#post-write {
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+}
+#post-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#post-form label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+#post-form textarea {
+  resize: vertical;
+}
