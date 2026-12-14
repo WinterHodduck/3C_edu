@@ -29,6 +29,68 @@
         <!-- 본문 -->
         <p class="post-content" th:text="${post.content}">본문</p>
 
+        <!-- 수정·삭제 실패 시 안내-->
+        <p class="form-error" th:if="${message}" th:text="${message}">안내</p>
+
+        <div class="post-actions">
+          <a th:if="${canEdit}" th:href="@{/board/{id}/edit(id=${post.id})}"
+            >수정</a
+          >
+          <form
+            th:if="${canDelete}"
+            th:action="@{/board/{id}/delete(id=${post.id})}"
+            method="post"
+            onsubmit="return confirm('정말 삭제할까요?');"
+          >
+            <button type="submit">삭제</button>
+          </form>
+        </div>
+        <section id="comments">
+          <h3>댓글 <span th:text="${#lists.size(comments)}">0</span></h3>
+
+          <ul class="comment-list">
+            <li th:each="comment : ${comments}">
+              <span class="comment-writer" th:text="${comment.writerName}"
+                >작성자</span
+              >
+              <span
+                class="comment-date"
+                th:text="${#temporals.format(comment.createdAt, 'yy-MM-dd HH:mm')}"
+                >날짜</span
+              >
+              <p class="comment-content" th:text="${comment.content}">내용</p>
+
+              <form
+                th:if="${comment.deletable}"
+                th:action="@{/board/{postId}/comments/{commentId}/delete(postId=${post.id}, commentId=${comment.id})}"
+                method="post"
+                onsubmit="return confirm('댓글을 삭제할까요?');"
+              >
+                <button type="submit">삭제</button>
+              </form>
+            </li>
+          </ul>
+
+          <p th:if="${#lists.isEmpty(comments)}">등록된 댓글이 없습니다</p>
+
+          <form
+            id="comment-form"
+            th:if="${canComment}"
+            th:action="@{/board/{id}/comments(id=${post.id})}"
+            method="post"
+          >
+            <label for="commentContent">댓글 작성</label>
+            <textarea
+              id="commentContent"
+              name="content"
+              rows="3"
+              maxlength="1000"
+              required
+            ></textarea>
+            <button type="submit">등록</button>
+          </form>
+          <p th:unless="${canComment}">댓글을 작성하려면 로그인이 필요합니다</p>
+        </section>
         <!-- 이 글이 속한 게시판의 목록으로 돌아가기 -->
         <a class="btn-back" th:href="@{/board(type=${post.type})}">목록으로</a>
       </section>

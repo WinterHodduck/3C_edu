@@ -4,9 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Repository;
 
-import com.english.project.dto.LoginMember;
 import com.english.project.dto.PostDto;
-import com.english.project.dto.PostUpdateRequest;
 import com.english.project.mapper.PostMapper;
 
 import lombok.RequiredArgsConstructor;

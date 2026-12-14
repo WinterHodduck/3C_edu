@@ -88,7 +88,7 @@ public class PostService {
         }
         return true; // 자유,문의 게시판은 로그인한 회원 누구나 작성 가능
     }
-    
+
     // 글 저장, 저장된 글의 번호를 반환
     public Long createPost(PostWriteRequest form, LoginMember loginMember) {
 
@@ -120,8 +120,8 @@ public class PostService {
         postRepository.insertPost(post);
         return post.getId(); // useGeneratedKeys 덕분에 새 글 번호가 들어가 있음
     }
-    
-    private boolean isAdmin(LoginMember member) {
+
+    public boolean isAdmin(LoginMember member) {
         return member != null && "ADMIN".equals(member.getRole());
     }
 
@@ -136,7 +136,7 @@ public class PostService {
         }
         return isAdmin(member) || isAuthor(post, member); // 문의 게시판은 작성자와 관리자만 열람 가능
     }
-    
+
     public boolean canEdit(PostDto post, LoginMember member) {
         return isAuthor(post, member);
     }
@@ -189,6 +189,17 @@ public class PostService {
         updated.setContent(content);
         postRepository.updatePost(updated);
     }
-    
+
     // 삭제 후 목록으로 돌아갈 수 있게 삭제된 글의 게시판 종류를 반환
+    public String deletePost(Long id, LoginMember loginMember) {
+        PostDto post = postRepository.findPostById(id);
+        if (post == null) {
+            throw new IllegalArgumentException("존재하지 않는 글입니다");
+        }
+        if (!canDelete(post, loginMember)) {
+            throw new ForbiddenException("삭제 권한이 없습니다");
+        }
+        postRepository.deletePost(id);
+        return post.getType();
+    }
 }

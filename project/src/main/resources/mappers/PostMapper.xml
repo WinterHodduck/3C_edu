@@ -27,7 +27,7 @@
         ORDER by p.created_at DESC 
     </select>
     <select id="findPostById" resultType="com.english.project.dto.PostDto">
-        SELECT p.id,p.type,p.title,m.name AS writer_name,content,p.view_count,p.created_at,updated_at 
+        SELECT p.id,p.member_id,p.type,p.title,m.name AS writer_name,p.content,p.view_count,p.created_at,p.updated_at 
         FROM post p
         JOIN member m ON p.member_id = m.id
         WHERE p.id = #{id} 

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>글 수정 - 3Cedu</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header th:replace="~{fragments/header :: site-header}"></header>
+
+    <main id="board-page">
+      <section id="post-write">
+        <h2>글 수정</h2>
+        <p class="form-error" th:if="${error}" th:text="${error}">오류</p>
+
+        <form
+          id="post-form"
+          th:action="@{/board/{id}/edit(id=${postId})}"
+          method="post"
+        >
+          <label for="title">제목</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            maxlength="100"
+            required
+            th:value="${form.title}"
+          />
+
+          <label for="content">내용</label>
+          <textarea
+            id="content"
+            name="content"
+            rows="12"
+            maxlength="5000"
+            required
+            th:text="${form.content}"
+          ></textarea>
+
+          <button type="submit">저장</button>
+          <a th:href="@{/board/{id}(id=${postId})}">취소</a>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

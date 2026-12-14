@@ -12,18 +12,20 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.english.project.dto.LoginMember;
 import com.english.project.dto.PostDto;
+import com.english.project.dto.PostUpdateRequest;
 import com.english.project.dto.PostWriteRequest;
 import com.english.project.exception.ForbiddenException;
+import com.english.project.service.CommentService;
 import com.english.project.service.PostService;
 
 import lombok.RequiredArgsConstructor;
-
 
 @Controller
 @RequiredArgsConstructor
 public class BoardController {
 
     private final PostService postService;
+    private final CommentService commentService;
 
     @GetMapping("/board")
     public String postlist(@RequestParam(defaultValue = "FREE", name = "type") String type, Model model) {
@@ -42,15 +44,109 @@ public class BoardController {
     }
 
     @GetMapping("/board/{id}")
-    public String postDetail(@PathVariable(name = "id") Long id, Model model) {
+    public String postDetail(
+            @PathVariable(name = "id") Long id,
+            @SessionAttribute(name = "loginMember", required = false) LoginMember loginMember,
+            Model model,
+            RedirectAttributes redirectAttributes) {
 
-        // 조회수를 올리고 글을 가져옴. 글이 없으면 null
-        PostDto post = postService.getPostDetail(id);
+        PostDto post;
+        try {
+            post = postService.getPostDetail(id, loginMember);
+        } catch (ForbiddenException e) {
+            redirectAttributes.addFlashAttribute("message", e.getMessage());
+            return "redirect:/board?type=INQUIRY"; // 현재 열람 제한이 있는 게시판은 문의뿐
+        }
         if (post == null) {
             return "redirect:/board";
         }
+
         model.addAttribute("post", post);
+        // 버튼을 보일지는 Service의 규칙으로 정해서 화면에 전달(규칙을 한 곳에 둠)
+        model.addAttribute("canEdit", postService.canEdit(post, loginMember));
+        model.addAttribute("canDelete", postService.canDelete(post, loginMember));
+        model.addAttribute("comments", commentService.findComments(id, loginMember));
+        model.addAttribute("canComment", commentService.canComment(post, loginMember));
         return "board-detail";
+    }
+
+    // 수정 화면
+    @GetMapping("/board/{id}/edit")
+    public String editForm(
+            @PathVariable(name = "id") Long id,
+            @SessionAttribute(name = "loginMember", required = false) LoginMember loginMember,
+            Model model,
+            RedirectAttributes redirectAttributes) {
+
+        if (loginMember == null) {
+            redirectAttributes.addFlashAttribute("loginError", "로그인이 필요합니다");
+            return "redirect:/";
+        }
+        try {
+            PostDto post = postService.getPostForEdit(id, loginMember);
+            if (post == null) {
+                return "redirect:/board";
+            }
+            // 폼에 미리 채울 내용
+            PostUpdateRequest form = new PostUpdateRequest();
+            form.setTitle(post.getTitle());
+            form.setContent(post.getContent());
+            model.addAttribute("form", form);
+            model.addAttribute("postId", id);
+            return "board-edit";
+        } catch (ForbiddenException e) {
+            redirectAttributes.addFlashAttribute("message", e.getCause());
+            return "redirect:/board/" + id;
+        }
+    }
+
+    // 수정 저장
+    @PostMapping("/board/{id}/edit")
+    public String edit(
+            @PathVariable(name = "id") Long id,
+            @ModelAttribute("form") PostUpdateRequest form,
+            @SessionAttribute(name = "loginMember", required = false) LoginMember loginMember,
+            Model model,
+            RedirectAttributes redirectAttributes) {
+
+        if (loginMember == null) {
+            redirectAttributes.addFlashAttribute("loginError", "로그인이 필요합니다");
+            return "redirect:/";
+        }
+        try {
+            postService.updatePost(id, form, loginMember);
+            return "redirect:/board/" + id;
+        } catch (ForbiddenException e) {
+            redirectAttributes.addFlashAttribute("message", e.getMessage());
+            return "redirect:/board/" + id;
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("error", e.getMessage()); // 입력값은 form이 Model에 있어서 유지
+            model.addAttribute("postId", id);
+            return "board-edit";
+        }
+    }
+
+    // 삭제
+    @PostMapping("/board/{id}/delete")
+    public String delete(
+            @PathVariable(name = "id") Long id,
+            @SessionAttribute(name = "loginMember", required = false) LoginMember loginMember,
+            RedirectAttributes redirectAttributes) {
+
+        if (loginMember == null) {
+            redirectAttributes.addFlashAttribute("loginError", "로그인이 필요합니다");
+            return "redirect:/";
+        }
+        try {
+            String type = postService.deletePost(id, loginMember);
+            return "redirect:/board?type=" + type;
+        } catch (ForbiddenException e) {
+            redirectAttributes.addFlashAttribute("message", e.getMessage());
+            return "redirect:/board/" + id;
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("message", e.getMessage());
+            return "redirect:/board";
+        }
     }
 
     @GetMapping("/board/write")
@@ -76,14 +172,14 @@ public class BoardController {
         model.addAttribute("boardName", postService.getBoardName(type));
         return "board-write";
     }
-    
+
     // 글 저장
     @PostMapping("/board/write")
     public String write(
-        @ModelAttribute PostWriteRequest form,
-        @SessionAttribute(name="loginMember", required = false) LoginMember loginMember,
-        Model model,
-        RedirectAttributes redirectAttributes) {
+            @ModelAttribute PostWriteRequest form,
+            @SessionAttribute(name = "loginMember", required = false) LoginMember loginMember,
+            Model model,
+            RedirectAttributes redirectAttributes) {
         if (loginMember == null) {
             redirectAttributes.addFlashAttribute("loginError", "로그인이 필요합니다");
             return "redirect:/";
@@ -92,9 +188,9 @@ public class BoardController {
         if (type == null || !postService.isValidBoardType(type)) {
             return "redirect:/board?type=FREE";
         }
-        try{
+        try {
             Long postId = postService.createPost(form, loginMember);
-            return "redirect:/board/" + postId;     // 방금 쓴 글 상세로 이동
+            return "redirect:/board/" + postId; // 방금 쓴 글 상세로 이동
         } catch (ForbiddenException e) {
             redirectAttributes.addFlashAttribute("message", e.getMessage());
             return "redirect:/board?type=" + type;
@@ -106,7 +202,5 @@ public class BoardController {
             return "board-write";
         }
     }
-    
-    
 
 }
