@@ -13,7 +13,7 @@
     </select>
 
     <select id="findCommentById" resultType="com.english.project.dto.CommentDto">
-        SELECT c.id c.post_id, c.member_id, c.content, c.created_at
+        SELECT c.id, c.post_id, c.member_id, c.content, c.created_at
         FROM `comment` c 
         WHERE c.id = #{id}
     </select>

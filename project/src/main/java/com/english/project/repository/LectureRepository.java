@@ -18,4 +18,16 @@ public class LectureRepository {
     public List<LectureDto> findLecturesByCourseId(Long courseId) {
         return lectureMapper.findLecturesByCourseId(courseId);
     }
+
+    public LectureDto findLectureById(Long id) {
+        return lectureMapper.findLectureById(id);
+    }
+
+    public List<LectureDto> findLecturesWithProgress(Long courseId, Long memberId) {
+        return lectureMapper.findLecturesWithProgress(courseId, memberId);
+    }
+
+    public int completeLecture(Long memberI, Long lectureId) {
+        return lectureMapper.completeLecture(memberI, lectureId);
+    }
 }

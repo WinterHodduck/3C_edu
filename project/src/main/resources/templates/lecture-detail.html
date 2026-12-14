@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>강의 시청 - 3Cedu</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header th:replace="~{fragments/header :: site-header}"></header>
+
+    <main id="lectures-page">
+      <section id="lecture-view">
+        <h2 th:text="${detail.lecture.title}">강의 제목</h2>
+        <p class="form-error" th:if="${message}" th:text="${message}">안내</p>
+
+        <div class="video-wrap">
+          <iframe
+            th:src="${detail.lecture.videoUrl}"
+            title="강의 영상"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <p class="lecture-desc" th:text="${detail.lecture.description}">설명</p>
+
+        <!-- 완료 전: 완료 버튼 / 완료 후: 표시 -->
+        <form
+          th:unless="${detail.completed}"
+          th:action="@{/lectures/{id}/complete(id=${detail.lecture.id})}"
+          method="post"
+        >
+          <button type="submit">수강 완료</button>
+        </form>
+        <p class="done" th:if="${detail.completed}">✔ 수강 완료한 강의입니다</p>
+
+        <p class="lecture-nav">
+          <a
+            th:if="${detail.prev != null}"
+            th:href="@{/lectures/{id}(id=${detail.prev.id})}"
+            >← 이전 강의</a
+          >
+          <a th:href="@{/lectures(course=${detail.lecture.courseId})}">목록</a>
+          <a
+            th:if="${detail.next != null}"
+            th:href="@{/lectures/{id}(id=${detail.next.id})}"
+            >다음 강의 →</a
+          >
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

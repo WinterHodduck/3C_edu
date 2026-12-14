@@ -14,4 +14,5 @@ public class LectureDto {
     private int lectureOrder;
     private String videoUrl;
     private LocalDateTime createdAt;
+    private boolean completed; // DB 컬럼 아님. 쿼리에서 계산해서 채우는 값
 }

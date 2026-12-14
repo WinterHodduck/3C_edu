@@ -52,7 +52,7 @@ public class CommentService {
         if (!canComment(post, member)) {
             throw new ForbiddenException("댓글을 작성할 권한이 없습니다");
         }
-        String content = form.getContent() == null ? "" : form.getContent();
+        String content = form.getContent() == null ? "" : form.getContent().trim();
         if (content.isBlank()) {
             throw new IllegalArgumentException("댓글 내용을 입력해주세요");
         }
@@ -71,7 +71,7 @@ public class CommentService {
         CommentDto comment = commentRepository.findCommentById(commentId);
 
         // 댓글이 없거나, 주소의 글 번호와 이 댓글의 글이 다르면 "없는 댓글"로 취급
-        if (comment == null || Objects.equals(comment.getPostId(), postId)) {
+        if (comment == null || !Objects.equals(comment.getPostId(), postId)) {
             throw new IllegalArgumentException("존재하지 않는 댓글입니다");
         }
         if (!canDelete(comment, member)) {
