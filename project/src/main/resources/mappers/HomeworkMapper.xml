@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.english.project.mapper.HomeworkMapper">
+
+    <select id="findQuestionsForSolving" resultType="com.english.project.dto.HomeworkQuestionDto">
+    SELECT id, lecture_id, question_order, sentence
+    FROM homework_question
+    WHERE lecture_id = #{lectureId}
+    ORDER BY question_order
+  </select>
+
+  <select id="findQuestionsWithAnswers" resultType="com.english.project.dto.HomeworkQuestionDto">
+    SELECT id, lecture_id, question_order, sentence, answer, explanation
+    FROM homework_question
+    WHERE lecture_id = #{lectureId}
+    ORDER BY question_order
+  </select>
+
+  <insert id="insertSubmission">
+    INSERT INTO homework_submission (member_id, lecture_id, score)
+    VALUES (#{memberId}, #{lectureId}, #{score})
+  </insert>
+
+  <select id="findHomeworkSummaries" resultType="com.english.project.dto.HomeworkSummary">

@@ -7,7 +7,7 @@
    <!-- id는 메서드 이름과 같아야 함, resultType은 한 행을 담을 객체 -->
     <select id="findCourseById" resultType="com.english.project.dto.CourseDto">
         SELECT id, title, description
-        FROM course_id
+        FROM course
         WHERE id = #{id}
     </select>
   </mapper>

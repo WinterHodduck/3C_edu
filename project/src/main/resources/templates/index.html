@@ -28,9 +28,11 @@
         <ol id="lecture-list">
           <!-- ol: 순서 있는 목록 (lecture_order) -->
           <li th:each="lecture : ${lectures}">
-            <span th:text="${lecture.id}">강의 번호</span>
-            <span th:text="${lecture.courseId}">강좌 번호</span>
-            <span th:text="${lecture.title}">제목</span>
+            <a
+              th:href="@{/lectures/{id}(id=${lecture.id})}"
+              th:text="${lecture.title}"
+              >강의 제목</a
+            >
           </li>
         </ol>
       </section>

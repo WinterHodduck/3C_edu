@@ -27,7 +27,7 @@ public class LectureRepository {
         return lectureMapper.findLecturesWithProgress(courseId, memberId);
     }
 
-    public int completeLecture(Long memberI, Long lectureId) {
-        return lectureMapper.completeLecture(memberI, lectureId);
+    public int completeLecture(Long memberId, Long lectureId) {
+        return lectureMapper.completeLecture(memberId, lectureId);
     }
 }
